@@ -1013,7 +1013,9 @@ val file_comment : unit -> string
 (** {2 Target language} *)
 
 (** Target language for extraction. *)
-type lang = Cpp
+type lang =
+  | Cpp
+  | Java
 
 (** Get current target language. *)
 val lang : unit -> lang

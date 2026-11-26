@@ -639,6 +639,7 @@ let mono_environment ~opaque_access refs mpl =
 let descr () =
   match lang () with
   | Cpp -> Emit.Files.cpp_descr
+  | Java -> Emit.Java.java_descr
 
 (* From a filename string "foo.cpp" or "foo", builds "foo.cpp" and "foo.h" Works
    similarly for the other languages. *)
@@ -2105,7 +2106,12 @@ let full_extr_reading cx opaque_access f (refs, mps) read =
         if source <> "" then
           Base.Doc_comments.set_table (Base.Doc_comments.parse_file source)
       | _ -> () );
-      ignore (freeze cx core (print_structure_to_file cx ~unit_includes filenames false));
+      ( match Base.Table.lang () with
+      | Base.Table.Cpp ->
+        ignore (freeze cx core (print_structure_to_file cx ~unit_includes filenames false))
+      | Base.Table.Java ->
+        Emit.Java.write_unit filenames
+          (Core_passes.Phase.structure (Core_passes.Phase.freeze core)) );
       Option.iter Base.Mapping_interface.record f;
       read refs )
 

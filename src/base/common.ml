@@ -1452,6 +1452,11 @@ let resolve_global_name vis k key r =
     let kinds = mp_scope_kinds (modpath_of_r r) in
     match lang () with
     | Cpp -> pp_cpp_gen vis k mp kinds (List.rev ls) (Some l)
+    | Java ->
+      (* Java emission does not go through this naming: it renders its own
+         references, unqualified inside a class and by the owning class
+         elsewhere. *)
+      Cpp_name.unqualified (unquote s)
 
 (** The name of the reference [r] written where [vis] is visible, by its
     canonical kernel name. *)
@@ -1563,6 +1568,7 @@ let check_extract_ascii () =
     let char_type =
       match lang () with
       | Cpp -> "char"
+      | Java -> "char"
     in
     String.equal (find_custom @@ ascii_type_ref ()) char_type
   with Not_found -> false
@@ -1630,6 +1636,7 @@ let check_extract_string () =
     let string_type =
       match lang () with
       | Cpp -> "string"
+      | Java -> "String"
     in
     String.equal (find_custom @@ string_type_ref ()) string_type
   with Not_found -> false

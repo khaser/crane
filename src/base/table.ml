@@ -2636,7 +2636,9 @@ let {Goptions.get = file_comment} =
 
 (** {2 Crane Extraction Lang} *)
 
-type lang = Cpp
+type lang =
+  | Cpp
+  | Java
 
 let lang_ref = Summary.ref Cpp ~name:"CraneExtrLang"
 

@@ -57,12 +57,14 @@ END
 
 let pr_language = function
   | Cpp -> str "C++"
+  | Java -> str "Java"
 
 }
 
 VERNAC ARGUMENT EXTEND crane_language
 PRINTED BY { pr_language }
 | [ "C++" ] -> { Cpp }
+| [ "Java" ] -> { Java }
 END
 
 (* Extraction commands *)

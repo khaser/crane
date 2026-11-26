@@ -142,6 +142,17 @@
   (deps bool_ops.t.exe)
   (action (run ./bool_ops.t.exe))))
 
+(subdir bool_ops_java
+ (rule
+  (targets bool_ops_java_test.jar)
+  (deps BoolOpsJava.vo BoolOpsJavaTest.java (source_tree .))
+  (action
+   (run bash -c "mkdir -p classes && javac -d classes bool_ops_java.java BoolOpsJavaTest.java && jar cf bool_ops_java_test.jar -C classes .")))
+ (rule
+  (alias runtest)
+  (deps bool_ops_java_test.jar)
+  (action (run java -cp bool_ops_java_test.jar BoolOpsJavaTest))))
+
 (subdir closures_in_data
  (rule
   (targets closures_in_data.t.exe)
