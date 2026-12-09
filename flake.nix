@@ -124,6 +124,7 @@
 
           # Java toolchain the backend emits for.
           pkgs.jdk25
+          pkgs.google-java-format
 
           # C++ toolchain, kept so the existing C++ tests still run.
           pkgs.clang

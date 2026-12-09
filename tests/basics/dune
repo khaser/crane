@@ -147,7 +147,7 @@
   (targets bool_ops_java_test.jar)
   (deps BoolOpsJava.vo BoolOpsJavaTest.java (source_tree .))
   (action
-   (run bash -c "mkdir -p classes && javac -d classes bool_ops_java.java BoolOpsJavaTest.java && jar cf bool_ops_java_test.jar -C classes .")))
+   (run bash -c "google-java-format -i bool_ops_java.java && mkdir -p classes && javac -d classes bool_ops_java.java BoolOpsJavaTest.java && jar cf bool_ops_java_test.jar -C classes .")))
  (rule
   (alias runtest)
   (deps bool_ops_java_test.jar)
