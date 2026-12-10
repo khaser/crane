@@ -80,17 +80,12 @@ final class bool_ops_java {
       static final boolean test_or_ft = my_orb(false, true);
       static final boolean test_xor_tt = my_xorb(true, true);
       static final boolean test_xor_tf = my_xorb(true, false);
-      static final long test_if_t =
-          if_nat(true, (((((0L + 1L) + 1L) + 1L) + 1L) + 1L), (((0L + 1L) + 1L) + 1L));
-      static final long test_if_f =
-          if_nat(false, (((((0L + 1L) + 1L) + 1L) + 1L) + 1L), (((0L + 1L) + 1L) + 1L));
+      static final long test_if_t = if_nat(true, 6L, 4L);
+      static final long test_if_f = if_nat(false, 6L, 4L);
       static final boolean test_complex = complex_bool(true, false, true);
-      static final boolean test_eq_tt =
-          nat_eq((((((0L + 1L) + 1L) + 1L) + 1L) + 1L), (((((0L + 1L) + 1L) + 1L) + 1L) + 1L));
-      static final boolean test_eq_tf =
-          nat_eq((((((0L + 1L) + 1L) + 1L) + 1L) + 1L), (((0L + 1L) + 1L) + 1L));
-      static final boolean test_lt =
-          nat_lt((((0L + 1L) + 1L) + 1L), (((((0L + 1L) + 1L) + 1L) + 1L) + 1L));
+      static final boolean test_eq_tt = nat_eq(6L, 6L);
+      static final boolean test_eq_tf = nat_eq(6L, 4L);
+      static final boolean test_lt = nat_lt(4L, 6L);
     }
   }
 }

@@ -325,7 +325,19 @@ let rec value (env : env) (e : Core.Expr.t) : string =
     | _ -> error "unsupported constructor %s" (ref_string constructor))
   | Core.Expr.Construct {constructor; arguments = [ argument ]; _} -> (
     match ctor_of_ref constructor with
-    | Some (kn, j) when is_nat_ind kn && j = 2 -> sprintf "(%s + 1L)" (value env argument)
+    | Some (kn, j) when is_nat_ind kn && j = 2 ->
+      (* Collapse chains of successors into a direct constant *)
+      let rec count_succs e acc =
+        match strip_wrappers e with
+        | Core.Expr.Construct {constructor = c; arguments = [ arg ]; _} ->
+          (match ctor_of_ref c with
+           | Some (k, 2) when is_nat_ind k -> count_succs arg (acc + 1)
+           | _ -> None)
+        | _ -> Some acc
+      in
+      (match count_succs e 1 with
+       | Some total -> (string_of_int total) ^ "L"
+       | None -> sprintf "(%s + 1L)" (value env argument))
     | _ -> error "unsupported constructor %s" (ref_string constructor))
   | Core.Expr.Construct {constructor; _} ->
     error "unsupported constructor %s" (ref_string constructor)
