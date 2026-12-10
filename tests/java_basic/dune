@@ -1,0 +1,22 @@
+(include_subdirs qualified)
+
+(env (_ (env-vars (INSIDE_DUNE "1") (CRANE_CHECK_IR "1"))))
+
+(coq.theory
+ (name CraneTestsJava)
+ (synopsis "Java tests for the rocq-crane plugin")
+ (modules :standard)
+ (theories Stdlib Crane ITree ExtLib Paco)
+ (flags (:standard -output-directory %{project_root}/tests/java_basic)))
+
+; Java test rule
+(subdir bool_ops
+ (rule
+  (targets bool_ops_java_test.jar)
+  (deps BoolOpsJava.vo BoolOpsJavaTest.java (source_tree .))
+  (action
+   (run bash -c "mkdir -p classes && javac -d classes bool_ops_java.java BoolOpsJavaTest.java && jar cf bool_ops_java_test.jar -C classes .")))
+ (rule
+  (alias runtest)
+  (deps bool_ops_java_test.jar)
+  (action (run java -cp bool_ops_java_test.jar BoolOpsJavaTest))))

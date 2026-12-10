@@ -1,7 +1,7 @@
 (** Core types shared across all test runner modules.
 
     A test is identified by its [category] (subdirectory under [tests/]:
-    ["basics"], ["monadic"], ["regression"], or ["wip"]) and its [name]
+    ["cpp_basic"], ["java_basic"], ["monadic"], ["regression"], or ["wip"]) and its [name]
     (subdirectory within the category, e.g. ["list"] or ["stm_hash_map"]).
 
     The naming convention ties directory layout to build artifacts:

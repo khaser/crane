@@ -77,7 +77,7 @@ test-raw:
 # Run a single test: make test-one TEST=list
 # Examples:
 #   make test-one TEST=list
-#   make test-one TEST=basics/nat
+#   make test-one TEST=cpp/nat
 #   make test-one TEST=monadic/io
 test-one:
 	@if [ -z "$(TEST)" ]; then \
@@ -86,7 +86,7 @@ test-one:
 		echo "Examples:"; \
 		echo "  make test-one TEST=list"; \
 		echo "  make test-one TEST=tree"; \
-		echo "  make test-one TEST=basics/nat"; \
+		echo "  make test-one TEST=cpp/nat"; \
 		echo "  make test-one TEST=monadic/io"; \
 		echo ""; \
 		echo "Use 'make test-list' to see all available tests."; \
@@ -96,7 +96,7 @@ test-one:
 	@case "$(TEST)" in \
 		*/*)  dune build @tests/$(TEST)/runtest ;; \
 		*)    found=""; \
-		      for cat in basics monadic regression wip; do \
+		      for cat in cpp java monadic regression wip; do \
 		        if [ -d "tests/$$cat/$(TEST)" ]; then \
 		          found="$$cat"; \
 		          break; \
@@ -120,7 +120,7 @@ test-one-verbose:
 	@case "$(TEST)" in \
 		*/*)  cat="$$(echo '$(TEST)' | cut -d/ -f1)"; name="$$(echo '$(TEST)' | cut -d/ -f2)" ;; \
 		*)    cat=""; name="$(TEST)"; \
-		      for c in basics monadic regression wip; do \
+		      for c in cpp java monadic regression wip; do \
 		        if [ -d "tests/$$c/$(TEST)" ]; then cat="$$c"; break; fi; \
 		      done ;; \
 	esac; \
@@ -135,9 +135,13 @@ test-one-verbose:
 	if [ ! -f "$$exe" ]; then echo "Build failed: $$exe not found"; exit 1; fi; \
 	cd "_build/default/tests/$$cat/$$name" && "./$$name.t.exe"
 
-# Run all tests in a folder: make test-folder FOLDER=basics
+# Run all tests in a folder: make test-folder FOLDER=cpp
+# or
+# make test-folder FOLDER=java
 # Examples:
-#   make test-folder FOLDER=basics
+#   make test-folder FOLDER=cpp
+# or
+# make test-folder FOLDER=java
 #   make test-folder FOLDER=monadic
 #   make test-folder FOLDER=wip
 #   make test-folder FOLDER=regression
@@ -146,7 +150,9 @@ test-folder: extract
 		echo "Usage: make test-folder FOLDER=<folder_name>"; \
 		echo ""; \
 		echo "Examples:"; \
-		echo "  make test-folder FOLDER=basics"; \
+		echo "  make test-folder FOLDER=cpp
+# or
+# make test-folder FOLDER=java"; \
 		echo "  make test-folder FOLDER=monadic"; \
 		echo "  make test-folder FOLDER=wip"; \
 		echo "  make test-folder FOLDER=regression"; \
@@ -180,8 +186,8 @@ test-folder-verbose: extract
 test-list:
 	@echo "Available tests:"
 	@echo ""
-	@echo "basics:"
-	@for d in tests/basics/*/; do \
+	@echo "cpp_basic:"; @for d in tests/cpp_basic/*/; do echo "  $$(basename $$d)"; done; @echo "java_basic:"; @for d in tests/java_basic/*/; do echo "  $$(basename $$d)"; done
+	@for d in tests/cpp_basic/*/ tests/java_basic/*/; do \
 		if [ -f "$${d}"*.t.cpp ]; then \
 			echo "  $$(basename $$d)"; \
 		fi; \
@@ -220,7 +226,7 @@ format:
 # Clean build artifacts and generated test files
 clean:
 	@dune clean
-	@for category in basics monadic regression wip; do \
+	@for category in cpp java monadic regression wip; do \
 		if [ -d "tests/$$category" ]; then \
 			for dir in tests/$$category/*/; do \
 				if [ -d "$$dir" ]; then \
@@ -259,9 +265,11 @@ help:
 	@echo "  make test-list                     # Show all available tests"
 	@echo "  make test-one TEST=list            # Run the list test"
 	@echo "  make test-one TEST=tree            # Run the tree test"
-	@echo "  make test-one TEST=basics/nat      # Run nat from basics"
+	@echo "  make test-one TEST=cpp/nat      # Run nat from basics"
 	@echo "  make test-one TEST=monadic/io      # Run io from monadic"
-	@echo "  make test-folder FOLDER=basics     # Run all basics tests"
+	@echo "  make test-folder FOLDER=cpp
+# or
+# make test-folder FOLDER=java     # Run all basics tests"
 	@echo "  make test-folder FOLDER=wip        # Run all wip tests"
 	@echo ""
 	@echo "Direct dune commands:"

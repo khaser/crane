@@ -721,7 +721,10 @@ let write_unit ((file, _, _) : string option * string option * Id.t)
     let channel = open_out file in
     Fun.protect
       ~finally:(fun () -> close_out channel)
-      (fun () -> output_string channel contents)
+      (fun () -> output_string channel contents);
+    (* Run formatter on generated Java file *)
+    let fmt_cmd = Printf.sprintf "google-java-format -i %s" (Filename.quote file) in
+    ignore (Sys.command fmt_cmd)
 
 (* -------------------------------------------------------------------- *)
 (** The backend descriptor *)

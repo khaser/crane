@@ -4,110 +4,12 @@
 
 (coq.theory
  (name CraneTestsBasics)
- (synopsis "Tests for the rocq-crane plugin")
+ (synopsis "C++ tests for the rocq-crane plugin")
  (modules :standard)
  (theories Stdlib Crane ITree ExtLib Paco)
- (flags (:standard -output-directory %{project_root}/tests/basics)))
+ (flags (:standard -output-directory %{project_root}/tests/cpp_basic)))
 
 ; Test rules - compile C++ and run tests
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 (subdir ack
  (rule
@@ -141,17 +43,6 @@
   (alias runtest)
   (deps bool_ops.t.exe)
   (action (run ./bool_ops.t.exe))))
-
-(subdir bool_ops_java
- (rule
-  (targets bool_ops_java_test.jar)
-  (deps BoolOpsJava.vo BoolOpsJavaTest.java (source_tree .))
-  (action
-   (run bash -c "google-java-format -i bool_ops_java.java && mkdir -p classes && javac -d classes bool_ops_java.java BoolOpsJavaTest.java && jar cf bool_ops_java_test.jar -C classes .")))
- (rule
-  (alias runtest)
-  (deps bool_ops_java_test.jar)
-  (action (run java -cp bool_ops_java_test.jar BoolOpsJavaTest))))
 
 (subdir closures_in_data
  (rule

@@ -70,7 +70,9 @@ tests/monadic/skiplist_bde/BDE_TEST_ADAPTATION.md
 # tests/ holds the four suites and nothing else; generated output that
 # lands directly in tests/<name>/ is a misconfigured rule, not a test.
 /tests/*
-!/tests/basics/
+!/tests/cpp_basic/
+!/tests/cpp_basic/*/benchmark
+!/tests/java_basic/
 !/tests/monadic/
 !/tests/regression/
 !/tests/wip/

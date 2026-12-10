@@ -5,12 +5,12 @@
     dune rule that builds the test executable depends on the [.vo] the [.v]
     compiles to, so a directory carrying only a [.v.in] template is a
     generator, not a test.  The four recognized categories are
-    ["basics"], ["monadic"], ["regression"], and ["wip"]. *)
+    ["cpp_basic"], ["java_basic"], ["monadic"], ["regression"], and ["wip"]. *)
 
 open Types
 
 (** The fixed list of category subdirectories under [tests/]. *)
-let categories = ["basics"; "monadic"; "regression"; "wip"]
+let categories = ["cpp_basic"; "java_basic"; "monadic"; "regression"; "wip"]
 
 (** [has_test_file dir] returns [true] if [dir] holds both a [.t.cpp] driver
     and the [.v] source it exercises. *)
